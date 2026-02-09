@@ -137,3 +137,29 @@ Type messages:
 > scalablity
 
 **Result**: You will see the messages split between Terminal 1 and Terminal 2. This is parallel processing!
+
+### 6. Example Visualization
+
+Here is how the 3 partitions are distributed between the 2 consumers in the `my-group` group:
+
+```mermaid
+graph TD
+    subgraph "Kafka Topic: scalable-topic"
+        P0[Partition 0]
+        P1[Partition 1]
+        P2[Partition 2]
+    end
+
+    subgraph "Consumer Group: my-group"
+        C1[Consumer A]
+        C2[Consumer B]
+    end
+
+    P0 -- Consumed by --> C1
+    P1 -- Consumed by --> C1
+    P2 -- Consumed by --> C2
+    
+    style C1 fill:#f9f,stroke:#333,stroke-width:2px
+    style C2 fill:#bbf,stroke:#333,stroke-width:2px
+```
+*Note: Kafka decides the exact distribution. It might split 2-1 or 1-2, but all partitions will be covered.*
